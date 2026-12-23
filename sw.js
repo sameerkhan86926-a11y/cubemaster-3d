@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cubemaster-v3';
+const CACHE_NAME = 'cubemaster-v4';
 const ASSETS = [
     './',
     './index.html',
@@ -11,6 +11,9 @@ const ASSETS = [
     './terms.html',
     './disclaimer.html',
     './sitemap.html',
+    './beginner-guide.html',
+    './notation-guide.html',
+    './puzzle-tips.html',
     './style.css',
     './script.js',
     './script-2x2.js',

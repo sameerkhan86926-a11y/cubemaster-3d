@@ -5,8 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0812">
 
-<!-- Google AdSense: cookie consent ke baad load hota hai (page ke end me consent script) -->
-<!-- Google Analytics: cookie consent ke baad load hota hai (page ke end me consent script) -->
+<!-- Google Consent Mode v2: cookies sirf consent ke baad set hote hain -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied', wait_for_update: 500});
+try {
+    if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    }
+} catch (e) {}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP"></script>
+<script>
+gtag('js', new Date());
+gtag('config', 'G-FP37NP9FYP');
+</script>
 <!-- Content Security Policy -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://esm.sh https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self';">
 
@@ -118,6 +133,9 @@
             <li><a href="./sitemap.html"><span class="puzzle-icon">🗺️</span><div class="nav-text"><strong>HTML Sitemap</strong><small>Quick directory</small></div></a></li>
             <li><a href="./contact.html"><span class="puzzle-icon">📩</span><div class="nav-text"><strong>Contact Support</strong><small>Feedback &amp; bugs</small></div></a></li>
             <li><a href="./disclaimer.html"><span class="puzzle-icon">📜</span><div class="nav-text"><strong>Disclaimer</strong><small>Trademark notice</small></div></a></li>
+                    <li><a href="./beginner-guide.html"><span class="puzzle-icon">📘</span><div class="nav-text"><strong>Beginner Guide</strong><small>3x3 layer by layer</small></div></a></li>
+            <li><a href="./notation-guide.html"><span class="puzzle-icon">🔤</span><div class="nav-text"><strong>Notation Guide</strong><small>Read cube moves</small></div></a></li>
+            <li><a href="./puzzle-tips.html"><span class="puzzle-icon">💡</span><div class="nav-text"><strong>Puzzle Tips</strong><small>2x2, Pyraminx, 4x4</small></div></a></li>
         </ul>
     </div>
 
@@ -341,6 +359,9 @@
             <a href="./privacy.html">Privacy Policy</a>
             <a href="./terms.html">Terms of Service</a>
             <a href="./disclaimer.html">Disclaimer</a>
+            <a href="./beginner-guide.html">Beginner Guide</a>
+            <a href="./notation-guide.html">Notation Guide</a>
+            <a href="./puzzle-tips.html">Puzzle Tips</a>
             <a href="./sitemap.html">Sitemap</a>
         </div>
         <p class="copyright">© 2026 CubeMaster 3D. All rights reserved.</p>
@@ -369,35 +390,12 @@
     </div>
 </div>
 
-<!-- Cookie consent: Google Analytics / AdSense sirf Accept ke baad load hote hain -->
+<!-- Cookie consent banner: Google Consent Mode update -->
 <script>
 (function () {
-    function loadTrackers() {
-        if (!window.__gaLoaded) {
-            window.__gaLoaded = true;
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', 'G-FP37NP9FYP');
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP';
-            document.head.appendChild(s);
-        }
-        if (!window.__adsLoaded) {
-            window.__adsLoaded = true;
-            var a = document.createElement('script');
-            a.async = true;
-            a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808';
-            a.crossOrigin = 'anonymous';
-            document.head.appendChild(a);
-        }
-    }
     var consent = null;
     try { consent = localStorage.getItem('cookie_consent'); } catch (e) {}
-    if (consent === 'accepted') { loadTrackers(); return; }
-    if (consent === 'declined') { return; }
+    if (consent === 'accepted' || consent === 'declined') { return; }
     var banner = document.getElementById('cookie-banner');
     if (!banner) return;
     banner.style.display = 'block';
@@ -405,8 +403,10 @@
     var declineBtn = document.getElementById('cookie-decline-btn');
     if (acceptBtn) acceptBtn.addEventListener('click', function () {
         try { localStorage.setItem('cookie_consent', 'accepted'); } catch (e) {}
+        if (typeof gtag === 'function') {
+            gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+        }
         banner.style.display = 'none';
-        loadTrackers();
     });
     if (declineBtn) declineBtn.addEventListener('click', function () {
         try { localStorage.setItem('cookie_consent', 'declined'); } catch (e) {}

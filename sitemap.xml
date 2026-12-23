@@ -48,4 +48,16 @@
     <loc>https://cubemaster-3d.online/terms.html</loc>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://cubemaster-3d.online/beginner-guide.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cubemaster-3d.online/notation-guide.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cubemaster-3d.online/puzzle-tips.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
