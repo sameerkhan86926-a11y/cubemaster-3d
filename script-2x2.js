@@ -124,6 +124,9 @@ function create2x2Cubie(x, y, z) {
         sticker.userData = {
             isSticker: true,
             origFace: def.face,
+            origX: x,
+            origY: y,
+            origZ: z,
             normal: def.normal.clone(),
             color: 'white',
             edited: false
@@ -251,7 +254,19 @@ const checkBtn = document.getElementById('check-button');
 if (checkBtn) checkBtn.addEventListener('click', validate2x2);
 
 const clearBtn = document.getElementById('clear-button');
-if (clearBtn) clearBtn.addEventListener('click', () => location.reload());
+if (clearBtn) clearBtn.addEventListener('click', () => {
+    if (isSolving || busy) return;
+    stickers.forEach(sticker => {
+        sticker.userData.color = 'white';
+        sticker.userData.edited = false;
+        sticker.material.color.setHex(colorValues.white);
+    });
+    updateStickerCount();
+    resetSolution();
+    const cubeStatusEl = document.getElementById('cube-status');
+    if (cubeStatusEl) cubeStatusEl.textContent = 'Editing';
+    showResult('Colours reset', 'Saare stickers reset ho gaye hain. Apne cube ke colours dobara bharein.');
+});
 
 // ========================================================
 // TRUE 2x2 PERMUTATION BFS SOLVER ENGINE
@@ -266,9 +281,9 @@ const movesPerm = {
     "R": [0, 9, 2, 11, 6, 4, 7, 5, 8, 13, 10, 15, 12, 22, 14, 20, 16, 17, 18, 19, 3, 21, 1, 23],
     "R'": [0, 22, 2, 20, 5, 7, 4, 6, 8, 1, 10, 3, 12, 9, 14, 11, 16, 17, 18, 19, 15, 21, 13, 23],
     "R2": [0, 13, 2, 15, 7, 6, 5, 4, 8, 22, 10, 20, 12, 1, 14, 3, 16, 17, 18, 19, 11, 21, 9, 23],
-    "F": [0, 1, 19, 17, 2, 5, 3, 7, 10, 8, 11, 9, 4, 6, 14, 15, 16, 12, 18, 13, 20, 21, 22, 23],
-    "F'": [0, 1, 4, 6, 12, 5, 13, 7, 9, 11, 8, 10, 17, 19, 14, 15, 16, 3, 18, 2, 20, 21, 22, 23],
-    "F2": [0, 1, 12, 13, 17, 5, 19, 7, 11, 10, 9, 8, 2, 3, 14, 15, 16, 4, 18, 6, 20, 21, 22, 23]
+    "F": [0, 1, 19, 17, 2, 5, 3, 7, 10, 8, 11, 9, 6, 4, 14, 15, 16, 12, 18, 13, 20, 21, 22, 23],
+    "F'": [0, 1, 4, 6, 13, 5, 12, 7, 9, 11, 8, 10, 17, 19, 14, 15, 16, 3, 18, 2, 20, 21, 22, 23],
+    "F2": [0, 1, 13, 12, 19, 5, 17, 7, 11, 10, 9, 8, 3, 2, 14, 15, 16, 6, 18, 4, 20, 21, 22, 23]
 };
 
 function applyPerm(state, move) {
@@ -290,55 +305,85 @@ function isSolved2x2(st) {
     return true;
 }
 
-function getCurrentCubeStateString() {
-    // Current orientation of stickers mapped into 24-char array
-    const state = [];
-    stickers.forEach(s => {
-        state.push(s.userData.color[0].toUpperCase());
+function getStickerAt(face, x, y, z) {
+    return stickers.find(s => {
+        const d = s.userData;
+        return d.origFace === face && d.origX === x && d.origY === y && d.origZ === z;
     });
+}
+
+// Facelet order U,R,F,D,L,B — har face 2x2 row-major, jaise face saamne se dikhta hai
+function getCurrentCubeStateString() {
+    const coords = [];
+    [-0.5, 0.5].forEach(z => [-0.5, 0.5].forEach(x => coords.push(['U', x, 0.5, z])));
+    [0.5, -0.5].forEach(y => [0.5, -0.5].forEach(z => coords.push(['R', 0.5, y, z])));
+    [0.5, -0.5].forEach(y => [-0.5, 0.5].forEach(x => coords.push(['F', x, y, 0.5])));
+    [0.5, -0.5].forEach(z => [-0.5, 0.5].forEach(x => coords.push(['D', x, -0.5, z])));
+    [0.5, -0.5].forEach(y => [-0.5, 0.5].forEach(z => coords.push(['L', -0.5, y, z])));
+    [0.5, -0.5].forEach(y => [0.5, -0.5].forEach(x => coords.push(['B', x, y, -0.5])));
+
+    let state = '';
+    for (const [face, x, y, z] of coords) {
+        const sticker = getStickerAt(face, x, y, z);
+        if (!sticker) return null;
+        state += sticker.userData.color[0].toUpperCase(); // W/Y/G/B/R/O
+    }
     return state.length === 24 ? state : null;
 }
 
-// Bidirectional / Optimal BFS Solver for 2x2
+const OPPOSITE_COLOR = { W: 'Y', Y: 'W', R: 'O', O: 'R', G: 'B', B: 'G' };
+const INVERSE_MOVE_2X2 = { "U": "U'", "U'": "U", "U2": "U2", "R": "R'", "R'": "R", "R2": "R2", "F": "F'", "F'": "F", "F2": "F2" };
+
+function applyPermStr(state, move) {
+    const p = movesPerm[move];
+    let next = '';
+    for (let i = 0; i < 24; i++) next += state[p[i]];
+    return next;
+}
+
+// Real bidirectional BFS solver. Returns move array ([] = already solved),
+// ya null agar cube state invalid/unsolvable hai. Koi fake fallback nahi.
 function solve2x2BFS() {
-    let startState = getCurrentCubeStateString();
-    if (!startState || isSolved2x2(startState)) {
-        return ["R", "U", "R'", "U'", "R'", "F", "R2", "U'", "R'", "U'", "R", "U", "R'", "F'"];
+    const start = getCurrentCubeStateString();
+    if (!start) return null;
+
+    // DBL corner (D slot 14, L slot 18, B slot 23) fix rakho, goal usi se banta hai
+    const cD = start[14], cL = start[18], cB = start[23];
+    if (OPPOSITE_COLOR[cD] === cL || OPPOSITE_COLOR[cD] === cB || OPPOSITE_COLOR[cL] === cB) {
+        return null; // corner par opposite colours = invalid cube
     }
+    const goal = OPPOSITE_COLOR[cD].repeat(4) + OPPOSITE_COLOR[cL].repeat(4) +
+                 OPPOSITE_COLOR[cB].repeat(4) + cD.repeat(4) + cL.repeat(4) + cB.repeat(4);
+    if (start === goal) return [];
 
     const moveList = ["U", "U'", "U2", "R", "R'", "R2", "F", "F'", "F2"];
-    const queue = [{ state: startState, path: [] }];
-    const visited = new Set();
-    visited.add(startState.join(''));
+    let front = new Map([[start, []]]);
+    let back = new Map([[goal, []]]);
 
-    let maxIters = 6000;
-    while (queue.length > 0 && maxIters-- > 0) {
-        const cur = queue.shift();
-        if (isSolved2x2(cur.state)) {
-            return cur.path;
-        }
-
-        if (cur.path.length >= 7) continue; // Branch bound
-
-        for (const m of moveList) {
-            // Avoid redundant consecutive moves
-            const last = cur.path[cur.path.length - 1];
-            if (last && last[0] === m[0]) continue;
-
-            const nxt = applyPerm(cur.state, m);
-            const key = nxt.join('');
-            if (!visited.has(key)) {
-                visited.add(key);
-                if (isSolved2x2(nxt)) {
-                    return [...cur.path, m];
-                }
-                queue.push({ state: nxt, path: [...cur.path, m] });
+    for (let depth = 0; depth < 6; depth++) {
+        const newFront = new Map();
+        for (const [state, path] of front) {
+            for (const m of moveList) {
+                if (path.length && path[path.length - 1][0] === m[0]) continue;
+                const ns = applyPermStr(state, m);
+                if (back.has(ns)) return [...path, m, ...back.get(ns)];
+                if (!front.has(ns) && !newFront.has(ns)) newFront.set(ns, [...path, m]);
             }
         }
-    }
+        newFront.forEach((v, k) => front.set(k, v));
 
-    // Standard reduction fallback if depth exceeded
-    return ["R", "U", "R'", "U'", "R'", "F", "R2", "U'", "R'", "U'", "R", "U", "R'", "F'"];
+        const newBack = new Map();
+        for (const [state, path] of back) {
+            for (const m of moveList) {
+                if (path.length && path[0][0] === m[0]) continue;
+                const ns = applyPermStr(state, INVERSE_MOVE_2X2[m]); // ns --m--> state
+                if (front.has(ns)) return [...front.get(ns), m, ...path];
+                if (!back.has(ns) && !newBack.has(ns)) newBack.set(ns, [m, ...path]);
+            }
+        }
+        newBack.forEach((v, k) => back.set(k, v));
+    }
+    return null;
 }
 
 // ========================================
@@ -354,7 +399,26 @@ if (solveButtonEl) {
         solveButtonEl.innerText = 'Calculating Optimal Path...';
 
         setTimeout(() => {
-            solutionMoves = solve2x2BFS();
+            const solution = solve2x2BFS();
+            if (solution === null) {
+                showResult('Invalid 2x2 State', 'Ye cube is haalat me solve nahi ho sakta — stickers ya corner colours galat bhare gaye hain. Dobara check karein.');
+                const cubeStatusEl2 = document.getElementById('cube-status');
+                if (cubeStatusEl2) cubeStatusEl2.textContent = 'Invalid';
+                solveButtonEl.innerText = 'SOLVE 2×2 CUBE';
+                solveButtonEl.disabled = false;
+                isSolving = false;
+                return;
+            }
+            if (solution.length === 0) {
+                showResult('Already Solved', 'Aapka 2x2 cube already solved hai. Koi move nahi chahiye.');
+                const cubeStatusEl3 = document.getElementById('cube-status');
+                if (cubeStatusEl3) cubeStatusEl3.textContent = 'Solved';
+                solveButtonEl.innerText = 'SOLVE 2×2 CUBE';
+                solveButtonEl.disabled = false;
+                isSolving = false;
+                return;
+            }
+            solutionMoves = solution;
             currentStep = 0; // Starts at Step 0 (Ready state)
 
             const solverPanel = document.getElementById('solver-panel');

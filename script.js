@@ -661,7 +661,15 @@ document.getElementById('check-button').addEventListener('click', () => {
 document.getElementById('solve-button').addEventListener('click', solveMyCube);
 document.getElementById('clear-button').addEventListener('click', () => {
     if (isSolving || busy) return;
-    location.reload();
+    stickers.forEach(sticker => {
+        sticker.userData.color = 'white';
+        sticker.userData.edited = false;
+        sticker.material.color.setHex(colorValues.white);
+    });
+    updateStickerCount();
+    resetSolution();
+    document.getElementById('cube-status').textContent = 'Editing';
+    showResult('Colours reset', 'Saare stickers reset ho gaye hain. Apne cube ke colours dobara bharein.');
 });
 
 window.rotateView = function(direction) {
