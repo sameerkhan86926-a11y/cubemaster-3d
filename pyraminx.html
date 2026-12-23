@@ -5,18 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0812">
 
-<!-- Google AdSense Verification Code -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808" crossorigin="anonymous"></script>
-
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-FP37NP9FYP');
-</script>
-
+<!-- Google AdSense: cookie consent ke baad load hota hai (page ke end me consent script) -->
+<!-- Google Analytics: cookie consent ke baad load hota hai (page ke end me consent script) -->
 <!-- Content Security Policy -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://esm.sh https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self';">
 
@@ -356,6 +346,67 @@
 </main>
 
 <script type="module" src="script-pyraminx.js"></script>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" class="cookie-banner" style="display: none;">
+    <div class="cookie-content">
+        <p>
+            🍪 We use cookies to enhance your experience, analyze site usage, and serve personalized ads via Google AdSense.
+            By clicking "Accept All", you consent to our use of cookies as outlined in our
+            <a href="./privacy.html" target="_blank">Privacy Policy</a>.
+        </p>
+        <div class="cookie-actions">
+            <button id="cookie-decline-btn" class="cookie-btn decline">Decline</button>
+            <button id="cookie-accept-btn" class="cookie-btn accept">Accept All</button>
+        </div>
+    </div>
+</div>
+
+<!-- Cookie consent: Google Analytics / AdSense sirf Accept ke baad load hote hain -->
+<script>
+(function () {
+    function loadTrackers() {
+        if (!window.__gaLoaded) {
+            window.__gaLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-FP37NP9FYP');
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP';
+            document.head.appendChild(s);
+        }
+        if (!window.__adsLoaded) {
+            window.__adsLoaded = true;
+            var a = document.createElement('script');
+            a.async = true;
+            a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808';
+            a.crossOrigin = 'anonymous';
+            document.head.appendChild(a);
+        }
+    }
+    var consent = null;
+    try { consent = localStorage.getItem('cookie_consent'); } catch (e) {}
+    if (consent === 'accepted') { loadTrackers(); return; }
+    if (consent === 'declined') { return; }
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    banner.style.display = 'block';
+    var acceptBtn = document.getElementById('cookie-accept-btn');
+    var declineBtn = document.getElementById('cookie-decline-btn');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'accepted'); } catch (e) {}
+        banner.style.display = 'none';
+        loadTrackers();
+    });
+    if (declineBtn) declineBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'declined'); } catch (e) {}
+        banner.style.display = 'none';
+    });
+})();
+</script>
 
 </body>
 </html>
