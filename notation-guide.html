@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0812">
+<!-- Google Consent Mode v2: cookies sirf consent ke baad set hote hain -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied', wait_for_update: 500});
+try {
+    if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    }
+} catch (e) {}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP"></script>
+<script>
+gtag('js', new Date());
+gtag('config', 'G-FP37NP9FYP');
+</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self';">
+<meta name="description" content="Understand Rubik cube notation: face moves R L U D F B, prime and double turns, wide moves for 4x4, and Pyraminx vertex and tip notation with examples.">
+<link rel="canonical" href="https://cubemaster-3d.online/notation-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cubemaster-3d.online/notation-guide.html">
+<meta property="og:site_name" content="CubeMaster 3D">
+<meta property="og:title" content="Cube Notation Guide: Read Moves Like R U R' U' - CubeMaster 3D">
+<meta property="og:description" content="Understand Rubik cube notation: face moves R L U D F B, prime and double turns, wide moves for 4x4, and Pyraminx vertex and tip notation with examples.">
+<meta property="og:image" content="https://cubemaster-3d.online/icon-512.png">
+<title>Cube Notation Guide: Read Moves Like R U R' U' - CubeMaster 3D</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2">
+<link rel="manifest" href="./manifest.json">
+</head>
+<body>
+<header class="header">
+    <div class="header-left">
+        <button id="menu-toggle-btn" class="menu-btn" aria-label="Toggle navigation menu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <a href="./index.html" class="logo" style="text-decoration: none; color: inherit;">
+            <div class="logo-icon">C</div>
+            <div><h2>CubeMaster<span>3D</span></h2><small>REAL CUBE SOLVER</small></div>
+        </a>
+    </div>
+    <div class="header-right">
+        <a href="./index.html" style="color: #9c63ff; text-decoration: none; font-size: 0.9rem; font-weight: 600;">← Back to Solver</a>
+    </div>
+</header>
+<div id="nav-overlay" class="nav-overlay"></div>
+<nav id="nav-drawer" class="nav-drawer">
+    <div class="drawer-header">
+        <div class="drawer-brand"><div class="logo-icon">C</div><h3>CubeMaster<span>3D</span></h3></div>
+        <button id="menu-close-btn" class="close-drawer-btn" aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer-section">
+        <h4>SOLVER TOOLS</h4>
+        <ul class="nav-links">
+            <li><a href="./index.html"><span class="puzzle-icon">🧊</span><div class="nav-text"><strong>3×3 Cube Solver</strong><small>Two-Phase Kociemba Engine</small></div><span class="badge-status live">LIVE</span></a></li>
+            <li><a href="./2x2.html"><span class="puzzle-icon">🎲</span><div class="nav-text"><strong>2×2 Pocket Cube</strong><small>Optimal Solver</small></div><span class="badge-status live">LIVE</span></a></li>
+            <li><a href="./4x4.html"><span class="puzzle-icon">🧱</span><div class="nav-text"><strong>4×4 Rubik's Revenge</strong><small>Reduction &amp; Parity Guide</small></div><span class="badge-status live">LIVE</span></a></li>
+            <li><a href="./pyraminx.html"><span class="puzzle-icon">🔺</span><div class="nav-text"><strong>Pyraminx Solver</strong><small>Tetrahedron Algorithmic Guide</small></div><span class="badge-status live">LIVE</span></a></li>
+        </ul>
+    </div>
+    <div class="drawer-section">
+        <h4>PAGES &amp; TRANSPARENCY</h4>
+        <ul class="nav-links">
+            <li><a href="./about.html"><span class="puzzle-icon">👤</span><div class="nav-text"><strong>About Us &amp; Author</strong><small>Developer credentials</small></div></a></li>
+            <li><a href="./sitemap.html"><span class="puzzle-icon">🗺️</span><div class="nav-text"><strong>HTML Sitemap</strong><small>Quick directory</small></div></a></li>
+            <li><a href="./contact.html"><span class="puzzle-icon">📩</span><div class="nav-text"><strong>Contact Support</strong><small>Feedback &amp; bugs</small></div></a></li>
+            <li><a href="./disclaimer.html"><span class="puzzle-icon">📜</span><div class="nav-text"><strong>Disclaimer</strong><small>Trademark notice</small></div></a></li>
+            <li><a href="./beginner-guide.html"><span class="puzzle-icon">📘</span><div class="nav-text"><strong>Beginner Guide</strong><small>3x3 layer by layer</small></div></a></li>
+            <li><a href="./notation-guide.html"><span class="puzzle-icon">🔤</span><div class="nav-text"><strong>Notation Guide</strong><small>Read cube moves</small></div></a></li>
+            <li><a href="./puzzle-tips.html"><span class="puzzle-icon">💡</span><div class="nav-text"><strong>Puzzle Tips</strong><small>2x2, Pyraminx, 4x4</small></div></a></li>
+        </ul>
+    </div>
+    <div class="drawer-footer"><p>© 2026 CubeMaster 3D. All rights reserved.</p></div>
+</nav>
+
+<main class="container" style="max-width: 860px; padding: 40px 20px;">
+    <section class="hero" style="text-align: left; margin-bottom: 30px;">
+        <span class="badge">NOTATION GUIDE</span>
+        <h1 style="font-size: 2.2rem; margin-top: 10px;">Read Cube <span>Notation</span></h1>
+    </section>
+    <article class="legal-content" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px; line-height: 1.8; color: #d4d4d8;">
+
+<p>Cube notation is the shared language of cubing. It lets anyone write down a sequence of moves so that another person, anywhere in the world, can repeat it exactly on their own cube. Every solver, tutorial, scramble and algorithm on CubeMaster 3D uses this notation, so learning to read it unlocks everything else. The good news is that the system is small: six letters, two symbols, and a few extra marks for bigger puzzles.</p>
+<h3 style="color:#fff;margin-top:24px;">The six face moves</h3>
+<p>Hold the cube in front of you. Each letter names the face you turn, based on where it is at that moment: <strong>R</strong> is the right face, <strong>L</strong> the left, <strong>U</strong> the up face on top, <strong>D</strong> the down face underneath, <strong>F</strong> the front facing you, and <strong>B</strong> the back facing away. A plain letter means turn that face a quarter turn clockwise, as if you were looking directly at that face. So R means the right face rotates clockwise from the right side's point of view: the top row of the right face moves toward the back, and the front column moves up.</p>
+<p>This "looking at the face" rule is the part beginners trip over. U clockwise, seen from above, sends the front top row to the left. D clockwise, seen from below, sends the front bottom row to the right. If you judge every turn from the front only, U and D will feel backwards. Always imagine your eyes moving to face the layer you are turning.</p>
+<h3 style="color:#fff;margin-top:24px;">Prime and double turns</h3>
+<p>An apostrophe after a letter, called prime, means turn anticlockwise instead: R' is the right face a quarter turn anticlockwise, the exact reverse of R. A 2 after a letter means turn the face twice, a half turn of 180 degrees: R2, U2, F2. Direction does not matter for a half turn, because clockwise twice and anticlockwise twice end in the same place. These two marks triple your vocabulary without any new letters: R, R' and R2 are the three ways to turn the right face in one move.</p>
+<p>Sequences are read left to right, one move at a time. The famous beginner sequence <strong>R U R' U'</strong> means: right face clockwise, up face clockwise, right face anticlockwise, up face anticlockwise. Try it six times in a row on a solved cube and you will return to solved, which is a nice way to feel how moves cancel and combine. To undo any sequence, reverse the order and flip every move: the inverse of R U R' U' is U R U' R'.</p>
+<h3 style="color:#fff;margin-top:24px;">Wide moves on bigger cubes</h3>
+<p>On a 4x4 cube, a single face turn moves only the outer layer. Often you need to turn two layers together, and that is written with a small w after the letter, or sometimes as a lowercase letter. <strong>Rw</strong> means turn the right face and the slice next to it together, in the same direction as R. Rw', Rw2, Uw, Lw and Fw work the same way. Wide moves are essential in 4x4 solving because the centre pieces and paired edges live in those inner layers; the reduction method in our <a href="./4x4.html" style="color:#9c63ff;">4x4 guide</a> uses them constantly, especially in parity algorithms such as Rw2 B2 U2 Lw U2 Rw' U2 Rw U2 F2 Rw F2 Lw' B2 Rw2.</p>
+<p>On a 3x3 you may also meet slice moves M, E and S, which turn the middle layer between two faces, and whole-cube rotations x, y and z, which reorient the entire cube in your hands without changing the scramble. You do not need these for the beginner method, but recognising them helps when reading advanced algorithms.</p>
+<h3 style="color:#fff;margin-top:24px;">Pyraminx notation</h3>
+<p>The Pyraminx is a tetrahedron, so it has vertices instead of faces in its notation. The four vertex turns are <strong>U</strong> for the top vertex, <strong>L</strong> for the front-left vertex, <strong>R</strong> for the front-right vertex, and <strong>B</strong> for the back vertex. Each turn rotates the layer around that vertex by 120 degrees, one third of a full turn, because the puzzle has three sides around each corner. A prime mark reverses the direction, so U' turns the top layer the other way. There are no double turns, since two third-turns in one direction equal one third-turn in the other.</p>
+<p>The small tips at each vertex turn independently and are written with lowercase letters: u, l, r and b. Tips do not affect the rest of the puzzle, so solvers usually fix them at the very end. Our <a href="./pyraminx.html" style="color:#9c63ff;">Pyraminx solver</a> shows tip moves in lowercase exactly like this, so you can tell at a glance whether a step turns a whole layer or just a tip.</p>
+<h3 style="color:#fff;margin-top:24px;">Reading scrambles and solutions</h3>
+<p>A scramble is simply a random sequence written in notation, usually 20 moves for a 3x3. Apply it to a solved cube and you get a fair, random starting position. A solution is the reverse idea: a sequence that takes your scrambled cube back to solved. When CubeMaster 3D calculates a solution for your cube, it shows the moves one step at a time in this same notation, with the 3D animation turning the matching layer so you can connect the symbol to the physical turn.</p>
+<ul>
+<li>Hold the cube steady and keep the same front face throughout a sequence, unless the notation tells you to rotate.</li>
+<li>Check prime marks carefully; R and R' look similar on a small screen but do opposite things.</li>
+<li>Group long algorithms into chunks of three or four moves and learn the rhythm, not just the letters.</li>
+<li>Practise on our <a href="./2x2.html" style="color:#9c63ff;">2x2 solver</a> first — the same notation applies, and solutions are short enough to follow comfortably.</li>
+</ul>
+<p>Notation feels abstract for about ten minutes, then it clicks and becomes invisible. Once you can read R U R' U' without translating each letter in your head, every tutorial, algorithm sheet and solver on the internet becomes usable. Start with the six faces, add prime and double turns, and the rest is just vocabulary you will pick up as you need it.</p>
+
+    </article>
+    <footer class="site-footer" style="margin-top: 50px;">
+        <div class="footer-links">
+            <a href="./about.html">About Us</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./disclaimer.html">Disclaimer</a>
+            <a href="./beginner-guide.html">Beginner Guide</a>
+            <a href="./notation-guide.html">Notation Guide</a>
+            <a href="./puzzle-tips.html">Puzzle Tips</a>
+            <a href="./sitemap.html">Sitemap</a>
+        </div>
+        <p class="copyright">© 2026 CubeMaster 3D. All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="https://github.com/sameerkhan86926-a11y" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://instagram.com/sameer7i" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+    </footer>
+</main>
+<script>
+(function () {
+    var t = document.getElementById('menu-toggle-btn');
+    var c = document.getElementById('menu-close-btn');
+    var d = document.getElementById('nav-drawer');
+    var o = document.getElementById('nav-overlay');
+    function open() { d.classList.add('open'); o.classList.add('active'); }
+    function close() { d.classList.remove('open'); o.classList.remove('active'); }
+    if (t) t.addEventListener('click', open);
+    if (c) c.addEventListener('click', close);
+    if (o) o.addEventListener('click', close);
+})();
+</script>
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" class="cookie-banner" style="display: none;">
+    <div class="cookie-content">
+        <p>
+            🍪 We use cookies to enhance your experience, analyze site usage, and serve personalized ads via Google AdSense.
+            By clicking "Accept All", you consent to our use of cookies as outlined in our
+            <a href="./privacy.html" target="_blank">Privacy Policy</a>.
+        </p>
+        <div class="cookie-actions">
+            <button id="cookie-decline-btn" class="cookie-btn decline">Decline</button>
+            <button id="cookie-accept-btn" class="cookie-btn accept">Accept All</button>
+        </div>
+    </div>
+</div>
+
+<!-- Cookie consent banner: Google Consent Mode update -->
+<script>
+(function () {
+    var consent = null;
+    try { consent = localStorage.getItem('cookie_consent'); } catch (e) {}
+    if (consent === 'accepted' || consent === 'declined') { return; }
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    banner.style.display = 'block';
+    var acceptBtn = document.getElementById('cookie-accept-btn');
+    var declineBtn = document.getElementById('cookie-decline-btn');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'accepted'); } catch (e) {}
+        if (typeof gtag === 'function') {
+            gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+        }
+        banner.style.display = 'none';
+    });
+    if (declineBtn) declineBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'declined'); } catch (e) {}
+        banner.style.display = 'none';
+    });
+})();
+</script>
+</body>
+</html>
