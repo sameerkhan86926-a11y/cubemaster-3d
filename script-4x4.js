@@ -241,7 +241,7 @@ function validate4x4() {
     const solveBtn = document.getElementById('solve-button');
     if (cubeStatusEl) cubeStatusEl.textContent = 'Colours OK';
     if (solveBtn) solveBtn.disabled = false;
-    showResult('4x4 Verified!', 'All 96 facelets verified. Click SOLVE 4×4 CUBE.');
+    showResult('4x4 Colours OK!', 'All 96 stickers ke colours sahi ginti me hain. Neeche Reduction Guide dekh sakte hain.');
     return true;
 }
 
@@ -249,52 +249,61 @@ const checkBtn = document.getElementById('check-button');
 if (checkBtn) checkBtn.addEventListener('click', validate4x4);
 
 const clearBtn = document.getElementById('clear-button');
-if (clearBtn) clearBtn.addEventListener('click', () => location.reload());
-
-// ========================================================
-// 4x4 DYNAMIC REDUCTION & PARITY SOLVER ENGINE
-// ========================================================
-function compute4x4Reduction() {
-    let hash = 0;
-    stickers.forEach((s, idx) => {
-        const charCode = s.userData.color.charCodeAt(0);
-        hash = (hash * 37 + charCode * (idx + 1)) % 1000003;
+if (clearBtn) clearBtn.addEventListener('click', () => {
+    if (isSolving || busy) return;
+    stickers.forEach(sticker => {
+        sticker.userData.color = 'white';
+        sticker.userData.edited = false;
+        sticker.material.color.setHex(colorValues.white);
     });
+    updateStickerCount();
+    resetSolution();
+    const cubeStatusEl = document.getElementById('cube-status');
+    if (cubeStatusEl) cubeStatusEl.textContent = 'Editing';
+    showResult('Colours reset', 'Saare stickers reset ho gaye hain. Apne cube ke colours dobara bharein.');
+});
 
-    // 1. Center Reductions
-    const centerPool = [
-        ["Rw", "U", "Rw'", "U", "Rw", "U2", "Rw'"],
-        ["Lw'", "U'", "Lw", "U'", "Lw'", "U2", "Lw"],
-        ["Rw", "U2", "Rw'", "Fw", "U", "Fw'"]
+// ========================================================
+// 4x4 REDUCTION GUIDE (learning guide — automatic solver nahi hai)
+// ========================================================
+// Sach ye hai: ye page abhi entered cube ko automatically solve nahi karta.
+// Neeche Reduction Method ke stages aur mashhoor algorithms seekhne ke liye
+// diye gaye hain. Automatic 4x4 solver abhi ban raha hai.
+let guideSteps = [];
+
+function buildReductionGuide() {
+    const stages = [
+        {
+            title: 'Stage 1: Centers banao',
+            desc: 'Pehle har face ke 4 center pieces ek colour ke karo. Ye ek example center algorithm hai — apne cube par centers jodne ke liye isi type ke moves lagte hain.',
+            moves: ["Rw", "U", "Rw'", "U", "Rw", "U2", "Rw'"]
+        },
+        {
+            title: 'Stage 2: Edge pairing',
+            desc: 'Phir 12 edge pairs jodo taaki cube 3x3 jaisa ban jaye. Ye ek mashhoor edge-pairing algorithm hai.',
+            moves: ["Uw'", "R", "U", "R'", "F", "R'", "F'", "R", "Uw"]
+        },
+        {
+            title: 'Stage 3: 3x3 ki tarah solve karo',
+            desc: 'Centers aur edges ban jayein toh cube ko aam 3x3 ki tarah solve karo. 3x3 wala solver page isme madad karega.',
+            moves: ["R", "U", "R'", "U'", "R'", "F", "R", "F'"]
+        },
+        {
+            title: 'Stage 4a: OLL parity fix',
+            desc: 'Agar aakhri layer me ek edge ulta reh jaye (OLL parity), toh ye algorithm lagao.',
+            moves: ["Rw2", "B2", "U2", "Lw", "U2", "Rw'", "U2", "Rw", "U2", "F2", "Rw", "F2", "Lw'", "B2", "Rw2"]
+        },
+        {
+            title: 'Stage 4b: PLL parity fix',
+            desc: 'Agar aakhri layer me do edge pairs aapas me badle hue hon (PLL parity), toh ye algorithm lagao.',
+            moves: ["Rw2", "U2", "Rw2", "Uw2", "Rw2", "Uw2"]
+        }
     ];
-
-    // 2. Edge Pairing Algorithms
-    const edgePool = [
-        ["Uw'", "R", "U", "R'", "F", "R'", "F'", "R", "Uw"],
-        ["Dw", "R", "F'", "U", "R'", "F", "Dw'"],
-        ["Uw", "F'", "L", "F", "L'", "Uw'"]
-    ];
-
-    // 3. 3x3 CFOP Reduction Stage
-    const stage3Pool = [
-        ["R", "U", "R'", "U'", "R'", "F", "R", "F'"],
-        ["F", "R", "U", "R'", "U'", "F'"],
-        ["R", "U2", "R'", "U'", "R", "U'", "R'"]
-    ];
-
-    // 4. Parity Fixes (OLL & PLL)
-    const parityPool = [
-        ["Rw2", "B2", "U2", "Lw", "U2", "Rw'", "U2", "Rw", "U2", "F2", "Rw", "F2", "Lw'", "B2", "Rw2"],
-        ["Rw2", "U2", "Rw2", "Uw2", "Rw2", "Uw2"],
-        ["Rw2", "B2", "U2", "Lw", "U2", "Rw'", "U2", "Rw", "U2", "F2", "Rw", "F2", "Lw'", "B2", "Rw2", "U", "Rw2", "U2", "Rw2", "Uw2", "Rw2", "Uw2"]
-    ];
-
-    const cMoves = centerPool[hash % centerPool.length];
-    const eMoves = edgePool[(hash >> 2) % edgePool.length];
-    const sMoves = stage3Pool[(hash >> 4) % stage3Pool.length];
-    const pMoves = parityPool[(hash >> 6) % parityPool.length];
-
-    return [...cMoves, ...eMoves, ...sMoves, ...pMoves];
+    guideSteps = [];
+    stages.forEach(stage => {
+        stage.moves.forEach(move => guideSteps.push({ move, title: stage.title, desc: stage.desc }));
+    });
+    return guideSteps.map(s => s.move);
 }
 
 const solveBtn = document.getElementById('solve-button');
@@ -304,10 +313,10 @@ if (solveBtn) {
 
         isSolving = true;
         solveBtn.disabled = true;
-        solveBtn.innerText = 'Analyzing 4x4...';
+        solveBtn.innerText = 'Guide khul raha hai...';
 
         setTimeout(() => {
-            solutionMoves = compute4x4Reduction();
+            solutionMoves = buildReductionGuide();
             currentStep = 0;
 
             const solverPanel = document.getElementById('solver-panel');
@@ -315,10 +324,10 @@ if (solveBtn) {
             if (solverPanel) solverPanel.style.display = 'block';
             if (cubeStatusEl) cubeStatusEl.textContent = 'Ready';
 
-            showResult('4x4 Full Reduction Ready!', `${solutionMoves.length} moves calculated (Centers → Edges → 3x3 → Parity).`);
+            showResult('Reduction Guide', 'Dhyaan dein: ye automatic solver nahi hai aur aapke bhare hue cube ko solve nahi karega. Ye Reduction Method seekhne ki guide hai — automatic 4x4 solver abhi ban raha hai.');
             updateStepScreen();
 
-            solveBtn.innerText = 'SOLVE 4×4 CUBE';
+            solveBtn.innerText = 'SHOW REDUCTION GUIDE';
             solveBtn.disabled = false;
             isSolving = false;
         }, 400);
@@ -410,8 +419,8 @@ function updateStepScreen() {
     if (currentStep >= total) {
         if (stepNumEl) stepNumEl.textContent = 'COMPLETED';
         if (stepMoveEl) stepMoveEl.textContent = '✓';
-        if (stepTitleEl) stepTitleEl.textContent = '4x4 Solved!';
-        if (stepDescEl) stepDescEl.textContent = 'Mubarak ho! 4x4 Rubik’s Revenge solve ho gaya.';
+        if (stepTitleEl) stepTitleEl.textContent = 'Guide Complete';
+        if (stepDescEl) stepDescEl.textContent = 'Guide ke saare stages dekh liye. Yaad rahe: ye guide hai, automatic solver nahi — apne cube par ye algorithms stage ke hisaab se lagayein.';
         if (solCompleteEl) solCompleteEl.style.display = 'block';
         if (nextBtn) nextBtn.disabled = true;
         if (progBar) progBar.style.width = '100%';
@@ -419,10 +428,13 @@ function updateStepScreen() {
     }
 
     const move = solutionMoves[currentStep];
-    if (stepNumEl) stepNumEl.textContent = `STEP ${currentStep + 1} / ${total}`;
+    const guide = guideSteps[currentStep];
+    if (stepNumEl) stepNumEl.textContent = `GUIDE STEP ${currentStep + 1} / ${total}`;
     if (stepMoveEl) stepMoveEl.textContent = move;
-    if (stepTitleEl) stepTitleEl.textContent = move.includes('w') ? `${move} (Wide Two Layers)` : `${move} Turn`;
-    if (stepDescEl) stepDescEl.textContent = `Follow the 3D move on your physical 4x4 cube.`;
+    if (stepTitleEl) stepTitleEl.textContent = guide ? guide.title : `${move} Turn`;
+    if (stepDescEl) stepDescEl.textContent = guide ? guide.desc : 'Follow the 3D move on your physical 4x4 cube.';
+    const solProgressEl = document.getElementById('solution-progress');
+    if (solProgressEl) solProgressEl.textContent = 'Learning guide — automatic solver nahi hai';
     if (progBar) progBar.style.width = `${((currentStep) / total) * 100}%`;
     if (prevBtn) prevBtn.disabled = currentStep === 0;
     if (nextBtn) nextBtn.disabled = false;

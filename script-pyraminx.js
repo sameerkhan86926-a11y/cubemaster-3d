@@ -262,51 +262,139 @@ const checkBtn = document.getElementById('check-button');
 if (checkBtn) checkBtn.addEventListener('click', validatePyraminx);
 
 const clearBtn = document.getElementById('clear-button');
-if (clearBtn) clearBtn.addEventListener('click', () => location.reload());
-
-// Dynamic Pyraminx Layer-by-Layer Solver Generator
-function solvePyraminxState() {
-    let hash = 0;
-    stickers.forEach((s, idx) => {
-        const cCode = s.userData.color.charCodeAt(0);
-        hash = (hash * 31 + cCode * (idx + 1)) % 1000003;
+if (clearBtn) clearBtn.addEventListener('click', () => {
+    if (isSolving || busy) return;
+    stickers.forEach(sticker => {
+        sticker.userData.color = 'white';
+        sticker.userData.edited = false;
+        sticker.material.color.setHex(colorValues.white);
     });
+    updateStickerCount();
+    resetSolution();
+    const cubeStatusEl = document.getElementById('cube-status');
+    if (cubeStatusEl) cubeStatusEl.textContent = 'Editing';
+    showResult('Colours reset', 'Saare stickers blank ho gaye hain. Apne Pyraminx ke colours dobara bharein.');
+});
 
-    // 1. Tip Orientations (u, l, r, b)
-    const tipPool = [
-        ["u", "r'"],
-        ["l'", "b"],
-        ["u'", "r", "l'"],
-        ["u", "r'", "l", "b'"]
-    ];
+// Vertex move permutations (36 slots, new[i] = old[p[i]]).
+// Unprimed = clockwise, vertex ki taraf dekhte hue.
+const PYR_PERMS = {
+    "U": [9,10,11,12,4,5,6,7,8,18,19,20,21,13,14,15,16,17,0,1,2,3,22,23,24,25,26,27,28,29,30,31,32,33,34,35],
+    "U'": [18,19,20,21,4,5,6,7,8,0,1,2,3,13,14,15,16,17,9,10,11,12,22,23,24,25,26,27,28,29,30,31,32,33,34,35],
+    "L": [0,24,2,3,26,25,21,7,8,9,10,11,12,13,14,15,16,17,18,19,20,28,22,23,30,29,27,4,6,5,1,31,32,33,34,35],
+    "L'": [0,30,2,3,27,29,28,7,8,9,10,11,12,13,14,15,16,17,18,19,20,6,22,23,1,5,4,26,21,25,24,31,32,33,34,35],
+    "R": [0,1,2,30,4,5,33,34,35,9,6,11,12,8,7,3,16,17,18,19,20,21,22,23,24,25,26,27,28,29,15,31,32,10,14,13],
+    "R'": [0,1,2,15,4,5,10,14,13,9,33,11,12,35,34,30,16,17,18,19,20,21,22,23,24,25,26,27,28,29,3,31,32,6,7,8],
+    "B": [0,1,2,3,4,5,6,7,8,9,10,11,33,13,14,28,32,31,18,15,20,21,17,16,12,25,26,27,19,29,30,22,23,24,34,35],
+    "B'": [0,1,2,3,4,5,6,7,8,9,10,11,24,13,14,19,23,22,18,28,20,21,31,32,33,25,26,27,15,29,30,17,16,12,34,35]
+};
+const PYR_TIP_SLOTS = [0,4,8,9,13,17,18,22,26,27,31,35];
+const PYR_TIP_VERTICES = { u: [0,9,18], l: [4,26,27], r: [8,13,35], b: [17,22,31] };
+const PYR_LETTER_TO_COLOR = { R: 'red', G: 'green', B: 'blue', Y: 'yellow' };
 
-    // 2. Center Axle Pairings
-    const centerPool = [
-        ["U", "R", "U'", "R'"],
-        ["L'", "U", "L", "U'"],
-        ["U'", "L'", "U", "L"]
-    ];
+function sortedStickers() {
+    return [...stickers].sort((a, b) =>
+        (a.userData.faceIndex - b.userData.faceIndex) ||
+        (a.userData.stickerIndex - b.userData.stickerIndex));
+}
 
-    // 3. First Layer Edge Insertion (Sledgehammer)
-    const edgePool = [
-        ["R'", "L", "R", "L'"],
-        ["L", "R'", "L'", "R"],
-        ["U'", "R'", "L", "R", "L'", "U"]
-    ];
+function getPyraminxState() {
+    return sortedStickers().map(s => s.userData.color[0].toUpperCase()).join('');
+}
 
-    // 4. Last Layer 3-Edge Permutation
-    const lastLayerPool = [
-        ["R", "U", "R'", "U", "R", "U", "R'"],
-        ["R", "U'", "R'", "U'", "R", "U'", "R'"],
-        ["R'", "L", "R", "L'", "U", "L'", "U'", "L"]
-    ];
+function applyPyrPerm(state, move) {
+    const p = PYR_PERMS[move];
+    let next = '';
+    for (let i = 0; i < 36; i++) next += state[p[i]];
+    return next;
+}
 
-    const tMoves = tipPool[hash % tipPool.length];
-    const cMoves = centerPool[(hash >> 2) % centerPool.length];
-    const eMoves = edgePool[(hash >> 4) % edgePool.length];
-    const lMoves = lastLayerPool[(hash >> 6) % lastLayerPool.length];
+function maskTips(state) {
+    const arr = state.split('');
+    PYR_TIP_SLOTS.forEach(i => { arr[i] = '-'; });
+    return arr.join('');
+}
 
-    return [...tMoves, ...cMoves, ...eMoves, ...lMoves];
+// Real solver: tips mask karke bidirectional BFS, phir tip moves.
+// Returns move array ([] = already solved) ya null agar state invalid hai.
+function solvePyraminxState() {
+    const startFull = getPyraminxState();
+    const colors = ['R', 'G', 'B', 'Y'];
+    const goals = new Set();
+    const permute = (arr, prefix) => {
+        if (!arr.length) { goals.add(maskTips(prefix.map(c => c.repeat(9)).join(''))); return; }
+        arr.forEach((c, i) => permute([...arr.slice(0, i), ...arr.slice(i + 1)], [...prefix, c]));
+    };
+    permute(colors, []);
+
+    const start = maskTips(startFull);
+    let mainMoves = null;
+
+    if (goals.has(start)) {
+        mainMoves = [];
+    } else {
+        const moveList = Object.keys(PYR_PERMS);
+        const inverse = m => m.endsWith("'") ? m[0] : m + "'";
+        let front = new Map([[start, []]]);
+        let back = new Map([...goals].map(g => [g, []]));
+
+        outer:
+        for (let depth = 0; depth < 6; depth++) {
+            const newFront = new Map();
+            for (const [state, path] of front) {
+                for (const m of moveList) {
+                    if (path.length && path[path.length - 1][0] === m[0]) continue;
+                    const ns = applyPyrPerm(state, m);
+                    if (back.has(ns)) { mainMoves = [...path, m, ...back.get(ns)]; break outer; }
+                    if (!front.has(ns) && !newFront.has(ns)) newFront.set(ns, [...path, m]);
+                }
+            }
+            newFront.forEach((v, k) => front.set(k, v));
+
+            const newBack = new Map();
+            for (const [state, path] of back) {
+                for (const m of moveList) {
+                    if (path.length && path[0][0] === m[0]) continue;
+                    const ns = applyPyrPerm(state, inverse(m));
+                    if (front.has(ns)) { mainMoves = [...front.get(ns), m, ...path]; break outer; }
+                    if (!back.has(ns) && !newBack.has(ns)) newBack.set(ns, [m, ...path]);
+                }
+            }
+            newBack.forEach((v, k) => back.set(k, v));
+        }
+        if (mainMoves === null) return null;
+    }
+
+    // Main moves simulate karo, phir har tip ko uski face ke colour se match karo
+    let cur = startFull;
+    for (const m of mainMoves) cur = applyPyrPerm(cur, m);
+    const faceColor = [0, 1, 2, 3].map(f => cur[f * 9 + 1]); // idx 1 tip nahi hai
+    const tipMoves = [];
+    const arr = cur.split('');
+
+    for (const [vertex, slots] of Object.entries(PYR_TIP_VERTICES)) {
+        const good = a => slots.every(s => a[s] === faceColor[Math.floor(s / 9)]);
+        if (good(arr)) continue;
+        let fixed = false;
+        for (const primed of [false, true]) {
+            const p = PYR_PERMS[vertex.toUpperCase() + (primed ? "'" : '')];
+            const trial = [...arr];
+            slots.forEach(i => { if (slots.includes(p[i])) trial[i] = arr[p[i]]; });
+            if (good(trial)) {
+                slots.forEach(i => { arr[i] = trial[i]; });
+                tipMoves.push(vertex + (primed ? "'" : ''));
+                fixed = true;
+                break;
+            }
+        }
+        if (!fixed) return null; // tip colours faces se match nahi = invalid state
+    }
+
+    const final = arr.join('');
+    for (let f = 0; f < 4; f++) {
+        if (new Set(final.slice(f * 9, f * 9 + 9)).size !== 1) return null;
+    }
+    return [...mainMoves, ...tipMoves];
 }
 
 const solveBtn = document.getElementById('solve-button');
@@ -319,7 +407,26 @@ if (solveBtn) {
         solveBtn.innerText = 'Calculating Pyraminx...';
 
         setTimeout(() => {
-            solutionMoves = solvePyraminxState();
+            const solution = solvePyraminxState();
+            if (solution === null) {
+                showResult('Invalid Pyraminx State', 'Ye Pyraminx is haalat me solve nahi ho sakta — stickers galat bhare gaye hain. Dobara check karein.');
+                const cubeStatusEl2 = document.getElementById('cube-status');
+                if (cubeStatusEl2) cubeStatusEl2.textContent = 'Invalid';
+                solveBtn.innerText = 'SOLVE PYRAMINX';
+                solveBtn.disabled = false;
+                isSolving = false;
+                return;
+            }
+            if (solution.length === 0) {
+                showResult('Already Solved', 'Aapka Pyraminx already solved hai. Koi move nahi chahiye.');
+                const cubeStatusEl3 = document.getElementById('cube-status');
+                if (cubeStatusEl3) cubeStatusEl3.textContent = 'Solved';
+                solveBtn.innerText = 'SOLVE PYRAMINX';
+                solveBtn.disabled = false;
+                isSolving = false;
+                return;
+            }
+            solutionMoves = solution;
             currentStep = 0;
 
             const solverPanel = document.getElementById('solver-panel');
@@ -344,25 +451,44 @@ function animatePyraminxTurn(move) {
     if (busy) return Promise.resolve(false);
     busy = true;
 
-    const angle = move.includes("'") ? -Math.PI * 2 / 3 : Math.PI * 2 / 3;
-    const start = performance.now();
-    const duration = 220;
+    // Sticker colours asal permutation ke hisaab se badlo (poora pyramid nahi ghumega)
+    const ordered = sortedStickers();
+    const isTip = move[0] === move[0].toLowerCase();
+    const permMove = isTip ? move.toUpperCase() : move;
+    const p = PYR_PERMS[permMove];
+    const oldColors = ordered.map(s => s.userData.color);
+    const movedSlots = [];
 
-    return new Promise(resolve => {
-        function step(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const ease = 1 - Math.pow(1 - progress, 3);
-            pyraminxGroup.rotation.y = angle * ease;
-
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                pyraminxGroup.rotation.y = 0;
-                busy = false;
-                resolve(true);
+    if (isTip) {
+        const slots = PYR_TIP_VERTICES[move[0]];
+        slots.forEach(i => {
+            if (slots.includes(p[i]) && p[i] !== i) {
+                ordered[i].userData.color = oldColors[p[i]];
+                movedSlots.push(i);
+            }
+        });
+    } else {
+        for (let i = 0; i < 36; i++) {
+            if (p[i] !== i) {
+                ordered[i].userData.color = oldColors[p[i]];
+                movedSlots.push(i);
             }
         }
-        requestAnimationFrame(step);
+    }
+    movedSlots.forEach(i => {
+        ordered[i].material.color.setHex(colorValues[ordered[i].userData.color]);
+        if (ordered[i].material.emissive) ordered[i].material.emissive.setHex(0x555555);
+    });
+    updateStickerCount();
+
+    return new Promise(resolve => {
+        setTimeout(() => {
+            movedSlots.forEach(i => {
+                if (ordered[i].material.emissive) ordered[i].material.emissive.setHex(0x000000);
+            });
+            busy = false;
+            resolve(true);
+        }, 240);
     });
 }
 
