@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0812">
+<!-- Google Consent Mode v2: cookies sirf consent ke baad set hote hain -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied', wait_for_update: 500});
+try {
+    if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    }
+} catch (e) {}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP"></script>
+<script>
+gtag('js', new Date());
+gtag('config', 'G-FP37NP9FYP');
+</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self';">
+<meta name="description" content="Learn to solve a 3x3 Rubik cube with the beginner layer-by-layer method: white cross, corners, second layer, yellow cross and last layer, explained step by step.">
+<link rel="canonical" href="https://cubemaster-3d.online/beginner-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cubemaster-3d.online/beginner-guide.html">
+<meta property="og:site_name" content="CubeMaster 3D">
+<meta property="og:title" content="Beginner Guide: Solve the 3x3 Cube Layer by Layer - CubeMaster 3D">
+<meta property="og:description" content="Learn to solve a 3x3 Rubik cube with the beginner layer-by-layer method: white cross, corners, second layer, yellow cross and last layer, explained step by step.">
+<meta property="og:image" content="https://cubemaster-3d.online/icon-512.png">
+<title>Beginner Guide: Solve the 3x3 Cube Layer by Layer - CubeMaster 3D</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2">
+<link rel="manifest" href="./manifest.json">
+</head>
+<body>
+<header class="header">
+    <div class="header-left">
+        <button id="menu-toggle-btn" class="menu-btn" aria-label="Toggle navigation menu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <a href="./index.html" class="logo" style="text-decoration: none; color: inherit;">
+            <div class="logo-icon">C</div>
+            <div><h2>CubeMaster<span>3D</span></h2><small>REAL CUBE SOLVER</small></div>
+        </a>
+    </div>
+    <div class="header-right">
+        <a href="./index.html" style="color: #9c63ff; text-decoration: none; font-size: 0.9rem; font-weight: 600;">← Back to Solver</a>
+    </div>
+</header>
+<div id="nav-overlay" class="nav-overlay"></div>
+<nav id="nav-drawer" class="nav-drawer">
+    <div class="drawer-header">
+        <div class="drawer-brand"><div class="logo-icon">C</div><h3>CubeMaster<span>3D</span></h3></div>
+        <button id="menu-close-btn" class="close-drawer-btn" aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer-section">
+        <h4>SOLVER TOOLS</h4>
+        <ul class="nav-links">
+            <li><a href="./index.html"><span class="puzzle-icon">🧊</span><div class="nav-text"><strong>3×3 Cube Solver</strong><small>Two-Phase Kociemba Engine</small></div><span class="badge-status live">LIVE</span></a></li>
+            <li><a href="./2x2.html"><span class="puzzle-icon">🎲</span><div class="nav-text"><strong>2×2 Pocket Cube</strong><small>Optimal Solver</small></div><span class="badge-status live">LIVE</span></a></li>
+            <li><a href="./4x4.html"><span class="puzzle-icon">🧱</span><div class="nav-text"><strong>4×4 Rubik's Revenge</strong><small>Reduction &amp; Parity Guide</small></div><span class="badge-status live">LIVE</span></a></li>
+            <li><a href="./pyraminx.html"><span class="puzzle-icon">🔺</span><div class="nav-text"><strong>Pyraminx Solver</strong><small>Tetrahedron Algorithmic Guide</small></div><span class="badge-status live">LIVE</span></a></li>
+        </ul>
+    </div>
+    <div class="drawer-section">
+        <h4>PAGES &amp; TRANSPARENCY</h4>
+        <ul class="nav-links">
+            <li><a href="./about.html"><span class="puzzle-icon">👤</span><div class="nav-text"><strong>About Us &amp; Author</strong><small>Developer credentials</small></div></a></li>
+            <li><a href="./sitemap.html"><span class="puzzle-icon">🗺️</span><div class="nav-text"><strong>HTML Sitemap</strong><small>Quick directory</small></div></a></li>
+            <li><a href="./contact.html"><span class="puzzle-icon">📩</span><div class="nav-text"><strong>Contact Support</strong><small>Feedback &amp; bugs</small></div></a></li>
+            <li><a href="./disclaimer.html"><span class="puzzle-icon">📜</span><div class="nav-text"><strong>Disclaimer</strong><small>Trademark notice</small></div></a></li>
+            <li><a href="./beginner-guide.html"><span class="puzzle-icon">📘</span><div class="nav-text"><strong>Beginner Guide</strong><small>3x3 layer by layer</small></div></a></li>
+            <li><a href="./notation-guide.html"><span class="puzzle-icon">🔤</span><div class="nav-text"><strong>Notation Guide</strong><small>Read cube moves</small></div></a></li>
+            <li><a href="./puzzle-tips.html"><span class="puzzle-icon">💡</span><div class="nav-text"><strong>Puzzle Tips</strong><small>2x2, Pyraminx, 4x4</small></div></a></li>
+        </ul>
+    </div>
+    <div class="drawer-footer"><p>© 2026 CubeMaster 3D. All rights reserved.</p></div>
+</nav>
+
+<main class="container" style="max-width: 860px; padding: 40px 20px;">
+    <section class="hero" style="text-align: left; margin-bottom: 30px;">
+        <span class="badge">BEGINNER GUIDE</span>
+        <h1 style="font-size: 2.2rem; margin-top: 10px;">Solve the 3x3 <span>Layer by Layer</span></h1>
+    </section>
+    <article class="legal-content" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px; line-height: 1.8; color: #d4d4d8;">
+
+<p>Most people pick up a scrambled 3x3 cube, turn it randomly for a few minutes, and put it down convinced it needs a genius to solve. It does not. The beginner layer-by-layer method solves the cube in a fixed order, one small goal at a time, using a handful of short move sequences. You do not need to memorise hundreds of algorithms or understand group theory. If you can follow a recipe, you can learn this method, and with a little practice your first full solve usually takes a few minutes instead of feeling impossible.</p>
+<p>Before you start, learn two ideas that make everything else easier. First, the centre piece of each face never moves relative to the other centres, so the centre colour tells you which colour that face must become. A white centre means the finished face is white, no matter how scrambled the edges around it look. Second, every edge piece has two colours and every corner piece has three. You are never solving single stickers; you are moving whole pieces to the places where their colours match the centres around them. Keep those two ideas in mind and the steps below will make sense instead of feeling like magic.</p>
+<h3 style="color:#fff;margin-top:24px;">Step 1: Make a white cross</h3>
+<p>Hold the cube with the white centre on top. Your first goal is a plus shape: the white centre with four white edge stickers around it. That alone is not enough, though. Each white edge also has a second colour, and that second colour must line up with the centre of the side face it touches. A white-and-green edge belongs between the white centre and the green centre. Beginners often make a pretty white cross that is wrong on the sides, and then wonder why the next step never works. Check the side colours every time.</p>
+<p>There is no single algorithm for the cross, because the four edges start in different places each time. Solve them one by one. Find a white edge, bring it to the top layer without disturbing edges you have already placed, and turn it so the white sticker faces up and the side colour matches its centre. If an edge is flipped the wrong way, move it down to the bottom layer, turn the bottom until it sits under its correct side centre, and bring it back up. Slow, careful cross building is the best training for understanding how pieces move, so do not rush this step.</p>
+<h3 style="color:#fff;margin-top:24px;">Step 2: Put the white corners in</h3>
+<p>Next, complete the whole white face by inserting the four white corner pieces. Find a corner with white on it, note its other two colours, and move it to the bottom layer directly under the slot where it belongs. Then repeat the sequence <strong>R' D' R D</strong> until the corner pops into place with white facing up. Sometimes it takes one repetition, sometimes three or five. This little sequence is the workhorse of the beginner method, and you will meet it again in the last layer, so practise it until your fingers know it.</p>
+<p>If a white corner is already in the top layer but twisted or in the wrong slot, use the same sequence once to knock it down to the bottom layer, then solve it properly. When all four corners are done, the white face is complete and the first row of each side face should show a matching band of colour. If a side sticker in that band does not match its centre, a corner is in the wrong place even if the white face looks finished.</p>
+<h3 style="color:#fff;margin-top:24px;">Step 3: Solve the second layer</h3>
+<p>Now turn the cube over so white is on the bottom. You will not touch that face again. The goal is the middle row of the four side faces. Look at the top layer for an edge piece that has no yellow on it, because yellow belongs to the last layer. Line that edge up with the centre of the same colour, forming a small vertical bar, then decide whether the edge needs to go to the right slot or the left slot.</p>
+<p>To insert to the right, use <strong>U R U' R' U' F' U F</strong>. To insert to the left, use the mirror: <strong>U' L' U L U F U' F'</strong>. These sequences take the edge from the top and place it in the middle layer without breaking the solved white face underneath. If an edge is already in the middle layer but flipped or in the wrong slot, insert any other edge into its place to push it out to the top, then solve it normally. When the second layer is done, two thirds of the cube is solved and only the yellow top layer remains.</p>
+<h3 style="color:#fff;margin-top:24px;">Step 4: Make a yellow cross</h3>
+<p>Ignore the yellow corners for now and look only at the four yellow edge stickers on top. You will see one of four patterns: a dot, an L shape, a straight line, or the finished cross. Hold the cube so the pattern is positioned correctly — the L with its arms pointing to the back and left, the line running left to right — and apply <strong>F R U R' U' F'</strong>. Repeat as needed: dot becomes L, L becomes line, line becomes cross. Each time, re-check the pattern before repeating, because turning the whole cube between repetitions is where most beginners go wrong.</p>
+<h3 style="color:#fff;margin-top:24px;">Step 5: Orient the yellow corners</h3>
+<p>With the cross made, the goal is to turn every yellow corner sticker to face up, even if the corners are not yet in their final positions. Hold the cube so that a corner needing to be twisted sits at the front-right of the top layer, and repeat <strong>R' D' R D</strong> — the same sequence from step 2 — until that corner's yellow sticker faces up. The rest of the cube will look completely scrambled during this process. That is normal. Do not rotate the whole cube; only turn the top layer to bring the next unsolved corner to the front-right, and repeat. When the last corner is oriented, the cube magically returns to a nearly solved state with the whole yellow face complete.</p>
+<h3 style="color:#fff;margin-top:24px;">Step 6: Permute the last layer</h3>
+<p>Two short stages remain. First, put the yellow corners in their correct positions. Find a corner that is already between its two correct side centres and hold it at the front-right. Then apply <strong>U R U' L' U R' U' L</strong> to cycle the other three corners. You may need to do this twice. If no corner is correct, do the sequence once from any angle and then look again.</p>
+<p>Finally, cycle the last-layer edges into place with <strong>R U' R U R U R U' R' U' R2</strong>. One edge may already be correct; hold it at the back and apply the sequence, twice if needed. A final turn of the top layer lines everything up, and the cube is solved.</p>
+<h3 style="color:#fff;margin-top:24px;">Practice tips that actually help</h3>
+<ul>
+<li>Learn one step at a time. Solve only the cross ten times before moving on.</li>
+<li>Say the moves out loud while you learn; it stops your hands from skipping steps.</li>
+<li>Use a cube that turns smoothly. A stiff cube teaches bad habits and sore fingers.</li>
+<li>If you get lost mid-solve, use the <a href="./index.html" style="color:#9c63ff;">CubeMaster 3D solver</a> to enter your cube's colours and see a step-by-step solution, then compare it with the stage you were on.</li>
+<li>Time yourself only after you can solve without notes. Speed comes from recognising patterns faster, not from turning recklessly.</li>
+</ul>
+<p>The beginner method is not the fastest way to solve a cube, but it is the most reliable way to learn. Every advanced method, including CFOP, is built on the same ideas: centres define faces, pieces move as units, and short sequences can change one part of the cube while protecting the rest. Master these six steps and you will never be stuck with a scrambled cube again.</p>
+
+    </article>
+    <footer class="site-footer" style="margin-top: 50px;">
+        <div class="footer-links">
+            <a href="./about.html">About Us</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./disclaimer.html">Disclaimer</a>
+            <a href="./beginner-guide.html">Beginner Guide</a>
+            <a href="./notation-guide.html">Notation Guide</a>
+            <a href="./puzzle-tips.html">Puzzle Tips</a>
+            <a href="./sitemap.html">Sitemap</a>
+        </div>
+        <p class="copyright">© 2026 CubeMaster 3D. All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="https://github.com/sameerkhan86926-a11y" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://instagram.com/sameer7i" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+    </footer>
+</main>
+<script>
+(function () {
+    var t = document.getElementById('menu-toggle-btn');
+    var c = document.getElementById('menu-close-btn');
+    var d = document.getElementById('nav-drawer');
+    var o = document.getElementById('nav-overlay');
+    function open() { d.classList.add('open'); o.classList.add('active'); }
+    function close() { d.classList.remove('open'); o.classList.remove('active'); }
+    if (t) t.addEventListener('click', open);
+    if (c) c.addEventListener('click', close);
+    if (o) o.addEventListener('click', close);
+})();
+</script>
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" class="cookie-banner" style="display: none;">
+    <div class="cookie-content">
+        <p>
+            🍪 We use cookies to enhance your experience, analyze site usage, and serve personalized ads via Google AdSense.
+            By clicking "Accept All", you consent to our use of cookies as outlined in our
+            <a href="./privacy.html" target="_blank">Privacy Policy</a>.
+        </p>
+        <div class="cookie-actions">
+            <button id="cookie-decline-btn" class="cookie-btn decline">Decline</button>
+            <button id="cookie-accept-btn" class="cookie-btn accept">Accept All</button>
+        </div>
+    </div>
+</div>
+
+<!-- Cookie consent banner: Google Consent Mode update -->
+<script>
+(function () {
+    var consent = null;
+    try { consent = localStorage.getItem('cookie_consent'); } catch (e) {}
+    if (consent === 'accepted' || consent === 'declined') { return; }
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    banner.style.display = 'block';
+    var acceptBtn = document.getElementById('cookie-accept-btn');
+    var declineBtn = document.getElementById('cookie-decline-btn');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'accepted'); } catch (e) {}
+        if (typeof gtag === 'function') {
+            gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+        }
+        banner.style.display = 'none';
+    });
+    if (declineBtn) declineBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'declined'); } catch (e) {}
+        banner.style.display = 'none';
+    });
+})();
+</script>
+</body>
+</html>

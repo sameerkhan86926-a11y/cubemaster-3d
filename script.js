@@ -1004,33 +1004,8 @@ if (guideToggleBtn && guideDrawer) {
     });
 }
 
-// ========================================
-// COOKIE CONSENT BANNER LOGIC
-// ========================================
-const cookieBanner = document.getElementById('cookie-banner');
-const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
-const cookieDeclineBtn = document.getElementById('cookie-decline-btn');
-
-if (cookieBanner) {
-    const consent = localStorage.getItem('cookie_consent');
-    if (!consent) {
-        cookieBanner.style.display = 'block';
-    }
-
-    if (cookieAcceptBtn) {
-        cookieAcceptBtn.addEventListener('click', () => {
-            localStorage.setItem('cookie_consent', 'accepted');
-            cookieBanner.style.display = 'none';
-        });
-    }
-
-    if (cookieDeclineBtn) {
-        cookieDeclineBtn.addEventListener('click', () => {
-            localStorage.setItem('cookie_consent', 'declined');
-            cookieBanner.style.display = 'none';
-        });
-    }
-}
+// Cookie consent banner ka logic har page ke end me shared consent script me hai
+// (Google Analytics / AdSense sirf Accept ke baad load hote hain).
 const menuToggleBtn = document.getElementById('menu-toggle-btn');
 const menuCloseBtn = document.getElementById('menu-close-btn');
 const navDrawer = document.getElementById('nav-drawer');

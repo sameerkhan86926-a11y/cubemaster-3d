@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0812">
 
-<!-- Google AdSense Verification Code -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808"
-     crossorigin="anonymous"></script>
-
-<!-- Google Analytics 4 (GA4) -->
+<!-- Google Consent Mode v2: cookies sirf consent ke baad set hote hain -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied', wait_for_update: 500});
+try {
+    if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    }
+} catch (e) {}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4230023727229808" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FP37NP9FYP"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-FP37NP9FYP');
+gtag('js', new Date());
+gtag('config', 'G-FP37NP9FYP');
 </script>
-
 <!-- Content Security Policy (Fully Qualified for esm.sh, jsdelivr, GA4 & AdSense) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net https://esm.sh; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://esm.sh https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self';">
 
@@ -35,8 +38,8 @@
 <meta property="og:title" content="CubeMaster 3D - Interactive Real Rubik's Cube Solver">
 <meta property="og:description" content="Solve your 3x3 Rubik's Cube with real-time camera scanning, step-by-step 3D animated algorithm guides, and full offline PWA support.">
 <meta property="og:image" content="https://cubemaster-3d.online/how-to-use-guide.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1242">
+<meta property="og:image:height" content="1266">
 <meta property="og:image:alt" content="CubeMaster 3D Rubik's Cube Solver Preview">
 
 <!-- Twitter / X -->
@@ -216,6 +219,9 @@ if ('serviceWorker' in navigator) {
                     </div>
                 </a>
             </li>
+                    <li><a href="./beginner-guide.html"><span class="puzzle-icon">📘</span><div class="nav-text"><strong>Beginner Guide</strong><small>3x3 layer by layer</small></div></a></li>
+            <li><a href="./notation-guide.html"><span class="puzzle-icon">🔤</span><div class="nav-text"><strong>Notation Guide</strong><small>Read cube moves</small></div></a></li>
+            <li><a href="./puzzle-tips.html"><span class="puzzle-icon">💡</span><div class="nav-text"><strong>Puzzle Tips</strong><small>2x2, Pyraminx, 4x4</small></div></a></li>
         </ul>
     </div>
 
@@ -253,7 +259,7 @@ if ('serviceWorker' in navigator) {
                 <img src="./how-to-use-guide.png" 
                      alt="How to Use CubeMaster 3D step by step Guide" 
                      class="guide-image-preview" 
-                     loading="lazy">
+                     width="1242" height="1266" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
         </div>
     </div>
@@ -537,6 +543,9 @@ if ('serviceWorker' in navigator) {
             <a href="./privacy.html">Privacy Policy</a>
             <a href="./terms.html">Terms of Service</a>
             <a href="./disclaimer.html">Disclaimer</a>
+            <a href="./beginner-guide.html">Beginner Guide</a>
+            <a href="./notation-guide.html">Notation Guide</a>
+            <a href="./puzzle-tips.html">Puzzle Tips</a>
             <a href="./sitemap.html">Sitemap</a>
         </div>
          
@@ -556,8 +565,8 @@ if ('serviceWorker' in navigator) {
 <div id="cookie-banner" class="cookie-banner" style="display: none;">
     <div class="cookie-content">
         <p>
-            🍪 We use cookies to enhance your experience, analyze site usage, and serve personalized ads via Google AdSense. 
-            By clicking "Accept All", you consent to our use of cookies as outlined in our 
+            🍪 We use cookies to enhance your experience, analyze site usage, and serve personalized ads via Google AdSense.
+            By clicking "Accept All", you consent to our use of cookies as outlined in our
             <a href="./privacy.html" target="_blank">Privacy Policy</a>.
         </p>
         <div class="cookie-actions">
@@ -566,6 +575,31 @@ if ('serviceWorker' in navigator) {
         </div>
     </div>
 </div>
+
+<!-- Cookie consent banner: Google Consent Mode update -->
+<script>
+(function () {
+    var consent = null;
+    try { consent = localStorage.getItem('cookie_consent'); } catch (e) {}
+    if (consent === 'accepted' || consent === 'declined') { return; }
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    banner.style.display = 'block';
+    var acceptBtn = document.getElementById('cookie-accept-btn');
+    var declineBtn = document.getElementById('cookie-decline-btn');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'accepted'); } catch (e) {}
+        if (typeof gtag === 'function') {
+            gtag('consent', 'update', {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+        }
+        banner.style.display = 'none';
+    });
+    if (declineBtn) declineBtn.addEventListener('click', function () {
+        try { localStorage.setItem('cookie_consent', 'declined'); } catch (e) {}
+        banner.style.display = 'none';
+    });
+})();
+</script>
 
 </body>
 </html>
